@@ -1,3 +1,4 @@
+from time import sleep
 from airflow.decorators import dag, task
 from pendulum import datetime, duration
 
@@ -9,20 +10,24 @@ from pendulum import datetime, duration
 )
 def celery():
 
-        @task()
+        @task(queue='cpu')
         def a():
+            sleep(15)
             print('task a')
 
-        @task()
+        @task(queue='cpu')
         def b():
+            sleep(15)
             print('task b')
 
-        @task()
+        @task(queue='gpu')
         def c():
+            sleep(15)
             print('task c')
 
         @task()
         def d():
+            sleep(15)
             print('task d')
 
         a() >> [b(),c(),d()]
